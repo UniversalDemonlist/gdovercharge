@@ -19,14 +19,6 @@
 
     <div class="gd-game-logo gd-stroke-text">GEOMETRY DASH OVERCHARGE</div>
 
-    <button id="btn-back" class="gd-circle-btn top-left" title="Reset to #1" aria-label="Reset to first level">
-      <span class="arrow-back"></span>
-    </button>
-
-    <button id="btn-info" class="gd-circle-btn top-right" title="View Level ID" aria-label="View Level ID">
-      <span class="info-i">i</span>
-    </button>
-
     <button id="btn-prev" class="gd-nav-arrow left" aria-label="Previous level">
       <svg viewBox="0 0 60 100" width="54" height="90">
         <polygon points="52,8 8,50 52,92" fill="#ffffff" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
@@ -40,7 +32,7 @@
     </button>
 
     <main class="gd-center-stage">
-      <div id="level-card" class="gd-level-card" role="button" tabindex="0" title="Click to view Level ID">
+      <div id="level-card" class="gd-level-card" role="button" tabindex="0" title="Click to view Level Info">
         <div class="card-top-right">
           <span id="level-points" class="gd-stroke-text points-val">5500.00</span>
           <span class="points-badge">PTS</span>
@@ -50,7 +42,6 @@
           <img id="level-face" class="gd-diff-face" src="data/impossible.png" alt="Impossible Demon" />
           <div class="card-title-wrap">
             <h1 id="level-name" class="gd-stroke-text level-title">LOADING...</h1>
-            <div id="level-tier-label" class="tier-sublabel">Fetching data/list.json</div>
           </div>
         </div>
       </div>
@@ -72,6 +63,8 @@
   <div id="id-modal" class="gd-modal hidden" role="dialog" aria-modal="true">
     <div class="gd-modal-box gd-id-box">
       <button id="btn-close-id-modal" class="gd-close-modal" aria-label="Close">✕</button>
+      <p class="id-modal-label">DIFFICULTY</p>
+      <div id="id-modal-difficulty" class="gd-stroke-text modal-diff-text">Impossible Demon</div>
       <p class="id-modal-label">LEVEL ID</p>
       <div class="id-copy-row">
         <span id="id-modal-value" class="gd-stroke-text id-number">N/A</span>
