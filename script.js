@@ -36,8 +36,6 @@ const pointsEl = document.getElementById("level-points");
 const faceEl = document.getElementById("level-face");
 const nameEl = document.getElementById("level-name");
 const tierLabelEl = document.getElementById("level-tier-label");
-const orbsEl = document.getElementById("level-orbs");
-const coinsEl = document.getElementById("level-coins");
 const dotsEl = document.getElementById("page-dots");
 
 async function loadLevelsFromJson() {
@@ -86,16 +84,12 @@ async function loadLevelsFromJson() {
 
 function normalizeLevelData(data, fallbackPos) {
   const position = Number(data.position) || fallbackPos;
-  const defaultOrbs = position <= 10 ? "500/500" : position <= 75 ? "450/450" : position <= 150 ? "400/400" : "350/350";
-  const defaultCoins = position <= 50 ? 3 : position <= 150 ? 2 : 1;
 
   return {
     position,
     name: data.name || "Unknown Level",
     difficulty: data.difficulty || "extreme",
-    id: data.id !== undefined && data.id !== null ? String(data.id) : "N/A",
-    orbs: data.orbs || defaultOrbs,
-    coins: data.coins !== undefined ? data.coins : defaultCoins
+    id: data.id !== undefined && data.id !== null ? String(data.id) : "N/A"
   };
 }
 
@@ -121,15 +115,6 @@ function renderLevel(direction = null) {
   faceEl.alt = singularTier;
   nameEl.textContent = level.name;
   tierLabelEl.textContent = `${singularTier} • #${level.position}`;
-  orbsEl.textContent = level.orbs;
-
-  coinsEl.innerHTML = "";
-  for (let i = 1; i <= 3; i++) {
-    const coin = document.createElement("span");
-    coin.className = `gd-coin ${i <= level.coins ? "earned" : "unearned"}`;
-    coin.textContent = "★";
-    coinsEl.appendChild(coin);
-  }
 
   document.querySelectorAll(".page-dot").forEach((dot, idx) => {
     dot.classList.toggle("active", idx === currentIndex);
