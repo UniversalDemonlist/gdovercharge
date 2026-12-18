@@ -1,21 +1,22 @@
 const DIFFICULTY_TIERS = [
-  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  points: 1400 },
-  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 1146 },
-  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 950 },
-  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 800 },
-  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 675 },
-  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 575 },
-  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 490 },
-  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 420 },
-  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 360 },
-  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 310 },
-  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 250 },
-  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     points: 205 },
-  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      points: 160 },
-  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        points: 120 },
-  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      points: 80 },
-  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        points: 40 }
+  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  points: 0 },
+  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 0 },
+  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 0 },
+  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 0 },
+  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 0 },
+  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 425 },
+  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 370 },
+  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 325 },
+  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 285 },
+  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 255 },
+  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 230 },
+  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     points: 203 },
+  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      points: 80 },
+  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        points: 60 },
+  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      points: 40 },
+  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        points: 20 }
 ];
+
 
 function getTierByDifficulty(diff) {
   const key = String(diff || "extreme").toLowerCase().replace(/\s*demon(s)?$/i, "").trim();
