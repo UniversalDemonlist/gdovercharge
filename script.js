@@ -1,15 +1,15 @@
 const DIFFICULTY_TIERS = [
-  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  points: 1000 },
-  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 800 },
-  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 680 },
-  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 580 },
-  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 500 },
-  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 450 },
-  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 400 },
-  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 355 },
-  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 310 },
-  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 270 },
-  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 235 },
+  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  points: 1400 },
+  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 1146 },
+  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 950 },
+  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 800 },
+  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 675 },
+  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 575 },
+  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 490 },
+  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 420 },
+  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 360 },
+  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 310 },
+  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 250 },
   { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     points: 205 },
   { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      points: 160 },
   { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        points: 120 },
@@ -22,14 +22,69 @@ function getTierByDifficulty(diff) {
   return DIFFICULTY_TIERS.find(t => t.key === key) || DIFFICULTY_TIERS[11];
 }
 
+function isLevelUnreleased(level) {
+  return /^unreleased$/i.test(String(level && level.id || "").trim());
+}
+
+const _faceCache = new Map();
+
+function preloadDifficultyFaces() {
+  DIFFICULTY_TIERS.forEach(tier => {
+    const img = new Image();
+    img.src = tier.icon;
+    if (img.decode) {
+      img.decode().catch(() => {});
+    }
+    _faceCache.set(tier.key, img);
+  });
+}
+
+function swapDifficultyFace(tier) {
+  const currentFace = document.getElementById("level-face");
+  if (!currentFace) return;
+
+  const cached = _faceCache.get(tier.key);
+  const newFace = cached ? cached.cloneNode(true) : document.createElement("img");
+
+  if (!cached) {
+    newFace.src = tier.icon;
+  }
+
+  newFace.id = "level-face";
+  newFace.className = "gd-face";
+  newFace.alt = tier.title.replace(/s$/, "");
+  currentFace.replaceWith(newFace);
+}
+
 let MAIN_LEVELS = [];
 let currentIndex = 0;
 
 const cardEl = document.getElementById("level-card");
 const pointsEl = document.getElementById("level-points");
-const faceEl = document.getElementById("level-face");
 const nameEl = document.getElementById("level-name");
 const dotsEl = document.getElementById("page-dots");
+
+const _unreleasedStyle = document.createElement("style");
+_unreleasedStyle.textContent = `
+  .gd-card.unreleased {
+    opacity: 0.55 !important;
+    filter: grayscale(100%) !important;
+    cursor: not-allowed !important;
+  }
+  .gd-card.unreleased:hover {
+    transform: none !important;
+    background-color: #1b1e24 !important;
+    border-color: #2b303a !important;
+  }
+  .gd-card.unreleased::after {
+    content: "COMING SOON" !important;
+    color: #9ca3af !important;
+  }
+  .gd-card.unreleased:hover .gd-face {
+    transform: none !important;
+  }
+`;
+document.head.appendChild(_unreleasedStyle);
 
 async function loadLevelsFromJson() {
   nameEl.textContent = "LOADING...";
@@ -100,17 +155,18 @@ function renderLevel(direction = null) {
 
   const level = MAIN_LEVELS[currentIndex];
   const tier = getTierByDifficulty(level.difficulty);
-  const singularTier = tier.title.replace(/s$/, "");
+  const unreleased = isLevelUnreleased(level);
 
   cardEl.classList.remove("slide-left", "slide-right");
   void cardEl.offsetWidth;
   if (direction === "left") cardEl.classList.add("slide-left");
   if (direction === "right") cardEl.classList.add("slide-right");
 
+  cardEl.classList.toggle("unreleased", unreleased);
+
   pointsEl.textContent = level.points;
-  faceEl.src = tier.icon;
-  faceEl.alt = singularTier;
-  nameEl.textContent = level.name;
+  swapDifficultyFace(tier);
+  nameEl.textContent = unreleased ? `${level.name} (Coming Soon)` : level.name;
 
   document.querySelectorAll(".page-dot").forEach((dot, idx) => {
     dot.classList.toggle("active", idx === currentIndex);
@@ -151,6 +207,8 @@ function prevLevel() {
 function openIdModal() {
   if (!MAIN_LEVELS.length) return;
   const level = MAIN_LEVELS[currentIndex];
+  if (isLevelUnreleased(level)) return;
+
   const tier = getTierByDifficulty(level.difficulty);
   const singularTier = tier.title.replace(/s$/, "");
 
@@ -228,92 +286,5 @@ duLink.addEventListener("mouseleave", () => {
 });
 document.body.appendChild(duLink);
 
-loadLevelsFromJson();
-function preloadDifficultyFaces() {
-  DIFFICULTY_TIERS.forEach(tier => {
-    const img = new Image();
-    img.src = tier.icon;
-    if (img.decode) {
-      img.decode().catch(() => {});
-    }
-  });
-}
-
 preloadDifficultyFaces();
-const _unreleasedStyle = document.createElement("style");
-_unreleasedStyle.textContent = `
-  .gd-card.unreleased {
-    opacity: 0.55 !important;
-    filter: grayscale(100%) !important;
-    cursor: not-allowed !important;
-  }
-  .gd-card.unreleased:hover {
-    transform: none !important;
-    background-color: #1b1e24 !important;
-    border-color: #2b303a !important;
-  }
-  .gd-card.unreleased::after {
-    content: "COMING SOON" !important;
-    color: #9ca3af !important;
-  }
-  .gd-card.unreleased:hover .gd-face {
-    transform: none !important;
-  }
-`;
-document.head.appendChild(_unreleasedStyle);
-
-
-
-function syncUnreleasedState() {
-  if (typeof MAIN_LEVELS === "undefined" || !MAIN_LEVELS.length) return;
-  const level = MAIN_LEVELS[currentIndex];
-  const isUnreleased = String(level.id || "").trim().toLowerCase() === "unreleased";
-
-  cardEl.classList.toggle("unreleased", isUnreleased);
-
-  const targetText = isUnreleased ? `${level.name} (Coming Soon)` : level.name;
-  if (nameEl.textContent !== targetText) {
-    _unreleasedObserver.disconnect();
-    nameEl.textContent = targetText;
-    _unreleasedObserver.observe(nameEl, { childList: true, characterData: true, subtree: true });
-  }
-}
-
-cardEl.addEventListener("click", (e) => {
-  if (cardEl.classList.contains("unreleased")) {
-    e.stopImmediatePropagation();
-  }
-}, true);
-
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && cardEl.classList.contains("unreleased")) {
-    e.stopImmediatePropagation();
-  }
-}, true);
-
-_unreleasedObserver.observe(nameEl, { childList: true, characterData: true, subtree: true });
-syncUnreleasedState();
-function applyCaseInsensitiveUnreleased() {
-  if (typeof MAIN_LEVELS === "undefined" || !MAIN_LEVELS.length) return;
-  const level = MAIN_LEVELS[currentIndex];
-  const isUnreleased = /^unreleased$/i.test(String(level.id || "").trim());
-
-  cardEl.classList.toggle("unreleased", isUnreleased);
-
-  const targetText = isUnreleased ? `${level.name} (Coming Soon)` : level.name;
-  if (nameEl.textContent !== targetText) {
-    nameEl.textContent = targetText;
-  }
-}
-
-document.getElementById("btn-next").addEventListener("click", applyCaseInsensitiveUnreleased);
-document.getElementById("btn-prev").addEventListener("click", applyCaseInsensitiveUnreleased);
-document.getElementById("page-dots").addEventListener("click", applyCaseInsensitiveUnreleased);
-window.addEventListener("keyup", (e) => {
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-    applyCaseInsensitiveUnreleased();
-  }
-});
-
-setTimeout(applyCaseInsensitiveUnreleased, 150);
-
+loadLevelsFromJson();
