@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geometry Dash Overcharge</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="gd-screen">
+    <div class="gd-top-blocks" aria-hidden="true">
+      <div class="block-left"></div>
+      <div class="block-center"></div>
+      <div class="block-right"></div>
+    </div>
+
+    <div class="gd-game-logo gd-stroke-text">GEOMETRY DASH OVERCHARGE</div>
+
+    <button id="btn-back" class="gd-circle-btn top-left" title="Reset to #1" aria-label="Reset to first level">
+      <span class="arrow-back"></span>
+    </button>
+
+    <button id="btn-info" class="gd-circle-btn top-right" title="View Level ID" aria-label="View Level ID">
+      <span class="info-i">i</span>
+    </button>
+
+    <button id="btn-prev" class="gd-nav-arrow left" aria-label="Previous level">
+      <svg viewBox="0 0 60 100" width="54" height="90">
+        <polygon points="52,8 8,50 52,92" fill="#ffffff" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <button id="btn-next" class="gd-nav-arrow right" aria-label="Next level">
+      <svg viewBox="0 0 60 100" width="54" height="90">
+        <polygon points="8,8 52,50 8,92" fill="#ffffff" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <main class="gd-center-stage">
+      <div id="level-card" class="gd-level-card" role="button" tabindex="0" title="Click to view Level ID">
+        <div class="card-top-right">
+          <span id="level-points" class="gd-stroke-text points-val">5500.00</span>
+          <span class="points-badge">PTS</span>
+        </div>
+
+        <div class="card-main-row">
+          <img id="level-face" class="gd-diff-face" src="data/impossible.png" alt="Impossible Demon" />
+          <div class="card-title-wrap">
+            <h1 id="level-name" class="gd-stroke-text level-title">LOADING...</h1>
+            <div id="level-tier-label" class="tier-sublabel">Fetching data/list.json</div>
+          </div>
+        </div>
+
+        <div class="card-bottom-row">
+          <div class="card-bottom-left">
+            <span id="level-orbs" class="gd-stroke-text orbs-val">500/500</span>
+            <span class="mana-orb-icon" aria-hidden="true"></span>
+          </div>
+
+          <div id="level-coins" class="card-coins" aria-label="Secret Coins">
+            <span class="gd-coin earned">★</span>
+            <span class="gd-coin earned">★</span>
+            <span class="gd-coin earned">★</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-dots" class="gd-page-dots" role="tablist" aria-label="Level selector dots"></div>
+    </main>
+
+    <div class="gd-corner-stairs left" aria-hidden="true">
+      <div class="stair s1"></div>
+      <div class="stair s2"></div>
+    </div>
+    <div class="gd-corner-stairs right" aria-hidden="true">
+      <div class="stair s1"></div>
+      <div class="stair s2"></div>
+    </div>
+    <div class="gd-floor-grid" aria-hidden="true"></div>
+  </div>
+
+  <div id="id-modal" class="gd-modal hidden" role="dialog" aria-modal="true">
+    <div class="gd-modal-box gd-id-box">
+      <button id="btn-close-id-modal" class="gd-close-modal" aria-label="Close">✕</button>
+      <img id="id-modal-face" class="id-modal-face" src="data/impossible.png" alt="" />
+      <h2 id="id-modal-name" class="gd-stroke-text">LEVEL NAME</h2>
+      <p class="id-modal-label">LEVEL ID</p>
+      <div class="id-copy-row">
+        <span id="id-modal-value" class="gd-stroke-text id-number">86407629</span>
+        <button id="btn-copy-id" class="gd-copy-btn">COPY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
