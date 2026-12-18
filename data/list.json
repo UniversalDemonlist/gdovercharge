@@ -20,5 +20,8 @@
   { "name": "Geometrical Dominator", "id": "Unreleased", "difficulty": "radical" },
   { "name": "Deadlocked", "id": "Unreleased", "difficulty": "infinite" },
   { "name": "Fingerdash", "id": "Unreleased", "difficulty": "radical" },
-  { "name": "Dash", "id": "Unreleased", "difficulty": "radical" }
+  { "name": "Dash", "id": "Unreleased", "difficulty": "radical" },
+  { "name": "Greenopolis", "id": "Unreleased", "difficulty": "insane" },
+  { "name": "Mr Silent Sonic Wave", "id": "130040317", "difficulty": "divine" },
+  { "name": "Mr Silent Sonic Wave II", "id": "Unreleased", "difficulty": "extreme" },
 ]
