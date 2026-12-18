@@ -185,3 +185,33 @@ window.addEventListener("keydown", (e) => {
 });
 
 loadLevelsFromJson();
+const duLink = document.createElement("a");
+duLink.href = "https://demonlistultimate.pages.dev/";
+duLink.target = "_blank";
+duLink.rel = "noopener noreferrer";
+duLink.textContent = "Demonlist Ultimate ↗";
+Object.assign(duLink.style, {
+  position: "fixed",
+  top: "22px",
+  right: "24px",
+  padding: "8px 14px",
+  backgroundColor: "#1e2128",
+  color: "#f3f4f6",
+  border: "1px solid #2f3540",
+  borderRadius: "10px",
+  fontSize: "12px",
+  fontWeight: "800",
+  letterSpacing: "0.06em",
+  textDecoration: "none",
+  zIndex: "40",
+  transition: "background-color 0.15s ease, border-color 0.15s ease"
+});
+duLink.addEventListener("mouseenter", () => {
+  duLink.style.backgroundColor = "#262a33";
+  duLink.style.borderColor = "#454d5d";
+});
+duLink.addEventListener("mouseleave", () => {
+  duLink.style.backgroundColor = "#1e2128";
+  duLink.style.borderColor = "#2f3540";
+});
+document.body.appendChild(duLink);
