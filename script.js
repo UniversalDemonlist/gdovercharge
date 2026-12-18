@@ -293,4 +293,27 @@ window.addEventListener("keydown", (e) => {
 
 _unreleasedObserver.observe(nameEl, { childList: true, characterData: true, subtree: true });
 syncUnreleasedState();
+function applyCaseInsensitiveUnreleased() {
+  if (typeof MAIN_LEVELS === "undefined" || !MAIN_LEVELS.length) return;
+  const level = MAIN_LEVELS[currentIndex];
+  const isUnreleased = /^unreleased$/i.test(String(level.id || "").trim());
+
+  cardEl.classList.toggle("unreleased", isUnreleased);
+
+  const targetText = isUnreleased ? `${level.name} (Coming Soon)` : level.name;
+  if (nameEl.textContent !== targetText) {
+    nameEl.textContent = targetText;
+  }
+}
+
+document.getElementById("btn-next").addEventListener("click", applyCaseInsensitiveUnreleased);
+document.getElementById("btn-prev").addEventListener("click", applyCaseInsensitiveUnreleased);
+document.getElementById("page-dots").addEventListener("click", applyCaseInsensitiveUnreleased);
+window.addEventListener("keyup", (e) => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    applyCaseInsensitiveUnreleased();
+  }
+});
+
+setTimeout(applyCaseInsensitiveUnreleased, 150);
 
