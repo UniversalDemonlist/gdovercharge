@@ -306,3 +306,98 @@ const _ptsObserver = new MutationObserver(() => {
 
 _ptsObserver.observe(pointsEl, { childList: true, characterData: true, subtree: true });
 hidePtsForTop150();
+let _activeListType = "main";
+let _cachedMainLevels = [];
+let _cachedExtraLevels = null;
+
+const _switcherBar = document.createElement("div");
+Object.assign(_switcherBar.style, {
+  position: "fixed",
+  top: "88px",
+  left: "50%",
+  transform: "translateX(-50%)",
+  display: "flex",
+  gap: "6px",
+  padding: "4px",
+  backgroundColor: "#181a20",
+  border: "1px solid #2a2f37",
+  borderRadius: "999px",
+  zIndex: "35"
+});
+
+const _mainTabBtn = document.createElement("button");
+const _extrasTabBtn = document.createElement("button");
+_mainTabBtn.textContent = "Main Levels";
+_extrasTabBtn.textContent = "Extras";
+
+[_mainTabBtn, _extrasTabBtn].forEach(btn => {
+  Object.assign(btn.style, {
+    padding: "6px 14px",
+    borderRadius: "999px",
+    border: "none",
+    fontSize: "11px",
+    fontWeight: "800",
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    cursor: "pointer",
+    transition: "background-color 0.15s ease, color 0.15s ease"
+  });
+});
+
+function updateSwitcherStyles() {
+  const isMain = _activeListType === "main";
+  _mainTabBtn.style.backgroundColor = isMain ? "#ffffff" : "transparent";
+  _mainTabBtn.style.color = isMain ? "#121417" : "#8b949e";
+  _extrasTabBtn.style.backgroundColor = !isMain ? "#ffffff" : "transparent";
+  _extrasTabBtn.style.color = !isMain ? "#121417" : "#8b949e";
+}
+
+async function switchListMode(mode) {
+  if (_activeListType === mode) return;
+  if (_activeListType === "main" && MAIN_LEVELS.length) {
+    _cachedMainLevels = [...MAIN_LEVELS];
+  }
+
+  _activeListType = mode;
+  updateSwitcherStyles();
+
+  if (mode === "main") {
+    MAIN_LEVELS = [..._cachedMainLevels];
+    currentIndex = 0;
+    buildDots();
+    renderLevel();
+    return;
+  }
+
+  if (_cachedExtraLevels) {
+    MAIN_LEVELS = [..._cachedExtraLevels];
+    currentIndex = 0;
+    buildDots();
+    renderLevel();
+    return;
+  }
+
+  nameEl.textContent = "LOADING...";
+  try {
+    const res = await fetch("data/extras.json");
+    if (!res.ok) throw new Error();
+    const rawList = await res.json();
+    const items = Array.isArray(rawList) ? rawList : (rawList.levels || []);
+    _cachedExtraLevels = items.map(item => normalizeLevelData(item));
+    MAIN_LEVELS = [..._cachedExtraLevels];
+    currentIndex = 0;
+    buildDots();
+    renderLevel();
+  } catch (err) {
+    nameEl.textContent = "NO EXTRAS";
+    dotsEl.innerHTML = "";
+  }
+}
+
+_mainTabBtn.addEventListener("click", () => switchListMode("main"));
+_extrasTabBtn.addEventListener("click", () => switchListMode("extras"));
+
+_switcherBar.appendChild(_mainTabBtn);
+_switcherBar.appendChild(_extrasTabBtn);
+document.body.appendChild(_switcherBar);
+updateSwitcherStyles();
