@@ -240,3 +240,52 @@ function preloadDifficultyFaces() {
 }
 
 preloadDifficultyFaces();
+const _unreleasedStyle = document.createElement("style");
+_unreleasedStyle.textContent = `
+  .gd-card.unreleased {
+    opacity: 0.55 !important;
+    filter: grayscale(100%) !important;
+    cursor: not-allowed !important;
+  }
+  .gd-card.unreleased:hover {
+    transform: none !important;
+    background-color: #1b1e24 !important;
+    border-color: #2b303a !important;
+  }
+  .gd-card.unreleased::after {
+    content: "COMING SOON" !important;
+    color: #9ca3af !important;
+  }
+  .gd-card.unreleased:hover .gd-face {
+    transform: none !important;
+  }
+`;
+document.head.appendChild(_unreleasedStyle);
+
+function syncUnreleasedState() {
+  if (typeof MAIN_LEVELS === "undefined" || !MAIN_LEVELS.length) return;
+  const level = MAIN_LEVELS[currentIndex];
+  const isUnreleased = String(level.id || "").trim().toLowerCase() === "unreleased";
+
+  cardEl.classList.toggle("unreleased", isUnreleased);
+  nameEl.textContent = isUnreleased ? `${level.name} (Coming Soon)` : level.name;
+}
+
+cardEl.addEventListener("click", (e) => {
+  if (cardEl.classList.contains("unreleased")) {
+    e.stopImmediatePropagation();
+  }
+}, true);
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && cardEl.classList.contains("unreleased")) {
+    e.stopImmediatePropagation();
+  }
+}, true);
+
+const _unreleasedObserver = new MutationObserver(() => {
+  syncUnreleasedState();
+});
+
+_unreleasedObserver.observe(nameEl, { childList: true, characterData: true, subtree: true });
+syncUnreleasedState();
