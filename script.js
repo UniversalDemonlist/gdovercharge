@@ -35,12 +35,10 @@ const cardEl = document.getElementById("level-card");
 const pointsEl = document.getElementById("level-points");
 const faceEl = document.getElementById("level-face");
 const nameEl = document.getElementById("level-name");
-const tierLabelEl = document.getElementById("level-tier-label");
 const dotsEl = document.getElementById("page-dots");
 
 async function loadLevelsFromJson() {
   nameEl.textContent = "LOADING...";
-  tierLabelEl.textContent = "Fetching data/list.json";
 
   try {
     const res = await fetch("data/list.json");
@@ -70,7 +68,6 @@ async function loadLevelsFromJson() {
 
     if (MAIN_LEVELS.length === 0) {
       nameEl.textContent = "NO LEVELS";
-      tierLabelEl.textContent = "Check data/list.json";
       return;
     }
 
@@ -78,7 +75,6 @@ async function loadLevelsFromJson() {
     renderLevel();
   } catch (error) {
     nameEl.textContent = "LOAD ERROR";
-    tierLabelEl.textContent = "Run via Live Server / HTTP";
   }
 }
 
@@ -114,7 +110,6 @@ function renderLevel(direction = null) {
   faceEl.src = tier.icon;
   faceEl.alt = singularTier;
   nameEl.textContent = level.name;
-  tierLabelEl.textContent = `${singularTier} • #${level.position}`;
 
   document.querySelectorAll(".page-dot").forEach((dot, idx) => {
     dot.classList.toggle("active", idx === currentIndex);
@@ -128,7 +123,7 @@ function buildDots() {
     const lvl = MAIN_LEVELS[idx];
     const dot = document.createElement("button");
     dot.className = "page-dot" + (idx === currentIndex ? " active" : "");
-    dot.title = `#${lvl.position} - ${lvl.name}`;
+    dot.title = lvl.name;
     dot.setAttribute("aria-label", `Go to ${lvl.name}`);
     dot.addEventListener("click", () => {
       if (idx === currentIndex) return;
@@ -155,7 +150,10 @@ function prevLevel() {
 function openIdModal() {
   if (!MAIN_LEVELS.length) return;
   const level = MAIN_LEVELS[currentIndex];
+  const tier = getTierByDifficulty(level.difficulty);
+  const singularTier = tier.title.replace(/s$/, "");
 
+  document.getElementById("id-modal-difficulty").textContent = singularTier;
   document.getElementById("id-modal-value").textContent = level.id;
   document.getElementById("btn-copy-id").textContent = "COPY";
   document.getElementById("id-modal").classList.remove("hidden");
@@ -167,13 +165,8 @@ function closeIdModal() {
 
 document.getElementById("btn-next").addEventListener("click", nextLevel);
 document.getElementById("btn-prev").addEventListener("click", prevLevel);
-document.getElementById("btn-back").addEventListener("click", () => {
-  currentIndex = 0;
-  renderLevel("right");
-});
 
 cardEl.addEventListener("click", openIdModal);
-document.getElementById("btn-info").addEventListener("click", openIdModal);
 document.getElementById("btn-close-id-modal").addEventListener("click", closeIdModal);
 document.getElementById("id-modal").addEventListener("click", (e) => {
   if (e.target.id === "id-modal") closeIdModal();
