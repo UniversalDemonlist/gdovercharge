@@ -1,20 +1,20 @@
 const DIFFICULTY_TIERS = [
   { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  points: 1000 },
-  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 750 },
-  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 500 },
-  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 350 },
-  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 250 },
-  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 175 },
-  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 125 },
-  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 90 },
-  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 65 },
-  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 45 },
-  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 30 },
-  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     points: 20 },
-  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      points: 10 },
-  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        points: 5 },
-  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      points: 2 },
-  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        points: 1 }
+  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 800 },
+  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 680 },
+  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 580 },
+  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 500 },
+  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 450 },
+  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 400 },
+  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 355 },
+  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 310 },
+  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 270 },
+  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 235 },
+  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     points: 205 },
+  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      points: 160 },
+  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        points: 120 },
+  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      points: 80 },
+  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        points: 40 }
 ];
 
 function getTierByDifficulty(diff) {
@@ -37,10 +37,23 @@ async function loadLevelsFromJson() {
   try {
     const res = await fetch("data/list.json");
     if (!res.ok) throw new Error("Failed to load data/list.json");
-    const fileList = await res.json();
+    const rawList = await res.json();
+
+    const fileList = Array.isArray(rawList)
+      ? rawList
+      : (Array.isArray(rawList.levels) ? rawList.levels : []);
 
     const rawEntries = await Promise.all(
       fileList.map(async (entry) => {
+        if (Array.isArray(entry)) {
+          return {
+            name: entry[0],
+            id: entry[1],
+            difficulty: entry[2],
+            points: entry[3]
+          };
+        }
+
         if (typeof entry === "object" && entry !== null) {
           return entry.cosmetic ? null : entry;
         }
@@ -184,9 +197,8 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Enter") openIdModal();
 });
 
-loadLevelsFromJson();
 const duLink = document.createElement("a");
-duLink.href = "https://demonlistultimate.pages.dev/";
+duLink.href = "https://pages.dev";
 duLink.target = "_blank";
 duLink.rel = "noopener noreferrer";
 duLink.textContent = "Demonlist Ultimate ↗";
@@ -215,3 +227,5 @@ duLink.addEventListener("mouseleave", () => {
   duLink.style.borderColor = "#2f3540";
 });
 document.body.appendChild(duLink);
+
+loadLevelsFromJson();
