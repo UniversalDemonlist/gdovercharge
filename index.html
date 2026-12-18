@@ -10,65 +10,46 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app" class="gd-screen">
-    <div class="gd-top-blocks" aria-hidden="true">
-      <div class="block-left"></div>
-      <div class="block-center"></div>
-      <div class="block-right"></div>
-    </div>
+  <div id="app" class="screen">
+    <header class="top-bar">
+      <span class="site-title">Geometry Dash Overcharge</span>
+    </header>
 
-    <div class="gd-game-logo gd-stroke-text">GEOMETRY DASH OVERCHARGE</div>
+    <main class="stage">
+      <button id="btn-prev" class="nav-btn" aria-label="Previous level">&#8592;</button>
 
-    <button id="btn-prev" class="gd-nav-arrow left" aria-label="Previous level">
-      <svg viewBox="0 0 60 100" width="54" height="90">
-        <polygon points="52,8 8,50 52,92" fill="#ffffff" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
-      </svg>
-    </button>
-
-    <button id="btn-next" class="gd-nav-arrow right" aria-label="Next level">
-      <svg viewBox="0 0 60 100" width="54" height="90">
-        <polygon points="8,8 52,50 8,92" fill="#ffffff" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
-      </svg>
-    </button>
-
-    <main class="gd-center-stage">
-      <div id="level-card" class="gd-level-card" role="button" tabindex="0" title="Click to view Level Info">
-        <div class="card-top-right">
-          <span id="level-points" class="gd-stroke-text points-val">5500.00</span>
-          <span class="points-badge">PTS</span>
+      <div id="level-card" class="level-card" role="button" tabindex="0" title="Click to view Level ID">
+        <div class="card-top">
+          <span id="level-points" class="points-pill">5500.00 pts</span>
         </div>
 
-        <div class="card-main-row">
-          <img id="level-face" class="gd-diff-face" src="data/impossible.png" alt="Impossible Demon" />
-          <div class="card-title-wrap">
-            <h1 id="level-name" class="gd-stroke-text level-title">LOADING...</h1>
-          </div>
+        <div class="card-center">
+          <img id="level-face" class="diff-face" src="data/impossible.png" alt="Demon difficulty" />
+          <h1 id="level-name" class="level-name">Loading...</h1>
         </div>
       </div>
 
-      <div id="page-dots" class="gd-page-dots" role="tablist" aria-label="Level selector dots"></div>
+      <button id="btn-next" class="nav-btn" aria-label="Next level">&#8594;</button>
     </main>
 
-    <div class="gd-corner-stairs left" aria-hidden="true">
-      <div class="stair s1"></div>
-      <div class="stair s2"></div>
-    </div>
-    <div class="gd-corner-stairs right" aria-hidden="true">
-      <div class="stair s1"></div>
-      <div class="stair s2"></div>
-    </div>
-    <div class="gd-floor-grid" aria-hidden="true"></div>
+    <div id="page-dots" class="page-dots" role="tablist" aria-label="Level selector"></div>
   </div>
 
-  <div id="id-modal" class="gd-modal hidden" role="dialog" aria-modal="true">
-    <div class="gd-modal-box gd-id-box">
-      <button id="btn-close-id-modal" class="gd-close-modal" aria-label="Close">✕</button>
-      <p class="id-modal-label">DIFFICULTY</p>
-      <div id="id-modal-difficulty" class="gd-stroke-text modal-diff-text">Impossible Demon</div>
-      <p class="id-modal-label">LEVEL ID</p>
-      <div class="id-copy-row">
-        <span id="id-modal-value" class="gd-stroke-text id-number">N/A</span>
-        <button id="btn-copy-id" class="gd-copy-btn">COPY</button>
+  <div id="id-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="btn-close-id-modal" class="close-btn" aria-label="Close">✕</button>
+
+      <div class="modal-field">
+        <span class="field-label">Difficulty</span>
+        <span id="id-modal-difficulty" class="field-value">Impossible Demon</span>
+      </div>
+
+      <div class="modal-field">
+        <span class="field-label">Level ID</span>
+        <div class="id-row">
+          <span id="id-modal-value" class="id-value">N/A</span>
+          <button id="btn-copy-id" class="copy-btn">Copy</button>
+        </div>
       </div>
     </div>
   </div>
