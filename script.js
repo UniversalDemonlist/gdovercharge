@@ -402,3 +402,90 @@ _switcherBar.appendChild(_mainTabBtn);
 _switcherBar.appendChild(_extrasTabBtn);
 document.body.appendChild(_switcherBar);
 updateSwitcherStyles();
+const _devOverlay = document.createElement("div");
+Object.assign(_devOverlay.style, {
+  position: "fixed",
+  inset: "0",
+  backgroundColor: "rgba(8, 9, 12, 0.88)",
+  backdropFilter: "blur(6px)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  zIndex: "9999",
+  padding: "20px"
+});
+
+const _devBox = document.createElement("div");
+Object.assign(_devBox.style, {
+  width: "min(440px, 92vw)",
+  backgroundColor: "#1b1e24",
+  border: "2px solid #323743",
+  borderRadius: "22px",
+  padding: "32px 26px 26px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: "16px",
+  textAlign: "center",
+  boxShadow: "0 24px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+});
+
+const _devBadge = document.createElement("div");
+_devBadge.textContent = "WARNING";
+Object.assign(_devBadge.style, {
+  backgroundColor: "#f59e0b",
+  color: "#121417",
+  fontSize: "12px",
+  fontWeight: "900",
+  letterSpacing: "0.14em",
+  padding: "5px 14px",
+  borderRadius: "8px",
+  border: "2px solid #000000",
+  boxShadow: "0 2px 0 #000000"
+});
+
+const _devMsg1 = document.createElement("p");
+_devMsg1.textContent = "THIS IS STILL IN DEVELOPMENT, ONLY A FEW LEVELS ARE DONE.";
+Object.assign(_devMsg1.style, {
+  color: "#ffffff",
+  fontSize: "15px",
+  fontWeight: "800",
+  lineHeight: "1.45"
+});
+
+const _devMsg2 = document.createElement("p");
+_devMsg2.textContent = "THIS IS NOT FREE GEOMETRY DASH. THIS JUST HAS THE IDS FOR THE LEVELS.";
+Object.assign(_devMsg2.style, {
+  color: "#9ca3af",
+  fontSize: "13px",
+  fontWeight: "700",
+  lineHeight: "1.45"
+});
+
+const _devBtn = document.createElement("button");
+_devBtn.textContent = "I UNDERSTAND";
+Object.assign(_devBtn.style, {
+  marginTop: "6px",
+  backgroundColor: "#6cd926",
+  color: "#ffffff",
+  fontSize: "13px",
+  fontWeight: "900",
+  letterSpacing: "0.06em",
+  padding: "10px 22px",
+  borderRadius: "10px",
+  border: "2.5px solid #000000",
+  boxShadow: "0 3px 0 #000000",
+  cursor: "pointer",
+  textShadow: "-1.5px -1.5px 0 #000000, 1.5px -1.5px 0 #000000, -1.5px 1.5px 0 #000000, 1.5px 1.5px 0 #000000"
+});
+
+_devBtn.addEventListener("click", () => {
+  _devOverlay.remove();
+});
+
+_devBox.appendChild(_devBadge);
+_devBox.appendChild(_devMsg1);
+_devBox.appendChild(_devMsg2);
+_devBox.appendChild(_devBtn);
+_devOverlay.appendChild(_devBox);
+document.body.appendChild(_devOverlay);
