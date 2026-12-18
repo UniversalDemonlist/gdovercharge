@@ -288,3 +288,21 @@ document.body.appendChild(duLink);
 
 preloadDifficultyFaces();
 loadLevelsFromJson();
+const _top150Tiers = new Set(["apocalyptic", "divine", "silent", "infinite", "impossible"]);
+
+function hidePtsForTop150() {
+  if (typeof MAIN_LEVELS === "undefined" || !MAIN_LEVELS.length) return;
+  const level = MAIN_LEVELS[currentIndex];
+  const tier = getTierByDifficulty(level.difficulty);
+  const chip = document.querySelector(".points-chip") || document.querySelector(".gd-card-top");
+  if (!chip) return;
+
+  chip.style.visibility = _top150Tiers.has(tier.key) ? "hidden" : "visible";
+}
+
+const _ptsObserver = new MutationObserver(() => {
+  hidePtsForTop150();
+});
+
+_ptsObserver.observe(pointsEl, { childList: true, characterData: true, subtree: true });
+hidePtsForTop150();
