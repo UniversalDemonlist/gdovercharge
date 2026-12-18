@@ -229,9 +229,3 @@ duLink.addEventListener("mouseleave", () => {
 document.body.appendChild(duLink);
 
 loadLevelsFromJson();
-function preloadDifficultyIcons() {
-  DIFFICULTY_TIERS.forEach(t => {
-    const img = new Image();
-    img.src = t.icon;
-  });
-}
