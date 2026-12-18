@@ -329,3 +329,38 @@ body, html {
   pointer-events: none;
   z-index: 4;
 }
+.slide-out-left {
+  animation: slideOutLeft 0.14s ease-in forwards;
+}
+
+.slide-out-right {
+  animation: slideOutRight 0.14s ease-in forwards;
+}
+
+.slide-in-left {
+  animation: slideInFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-in-right {
+  animation: slideInFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideOutLeft {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-55px); }
+}
+
+@keyframes slideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(55px); }
+}
+
+@keyframes slideInFromRight {
+  from { opacity: 0; transform: translateX(55px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromLeft {
+  from { opacity: 0; transform: translateX(-55px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
