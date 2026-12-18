@@ -1,22 +1,25 @@
-const LIST_DIFFICULTY_TIERS = [
-  { key: "impossible",  title: "Impossible Demons",  minPos: 1,   maxPos: 10,       icon: "data/impossible.png",  bgTop: "#5c0918", bgBottom: "#b81430", floor: "#780b1e" },
-  { key: "infinite",    title: "Infinite Demons",    minPos: 11,  maxPos: 25,       icon: "data/infinite.png",    bgTop: "#360c5e", bgBottom: "#7b1fa2", floor: "#4a1080" },
-  { key: "silent",      title: "Silent Demons",      minPos: 26,  maxPos: 50,       icon: "data/silent.png",      bgTop: "#1b2432", bgBottom: "#475569", floor: "#273347" },
-  { key: "divine",      title: "Divine Demons",      minPos: 51,  maxPos: 90,       icon: "data/divine.png",      bgTop: "#784b00", bgBottom: "#d99b00", floor: "#996000" },
-  { key: "apocalyptic", title: "Apocalyptic Demons", minPos: 91,  maxPos: 150,      icon: "data/apocalyptic.png", bgTop: "#7f1010", bgBottom: "#d92626", floor: "#9e1818" },
-  { key: "slaughter",   title: "Slaughter Demons",   minPos: 151, maxPos: 180,      icon: "data/slaughter.png",   bgTop: "#690c1d", bgBottom: "#be123c", floor: "#881337" },
-  { key: "inhumane",    title: "Inhumane Demons",    minPos: 181, maxPos: 215,      icon: "data/inhumane.png",    bgTop: "#7c2d12", bgBottom: "#ea580c", floor: "#9a3412" },
-  { key: "horrendous",  title: "Horrendous Demons",  minPos: 216, maxPos: 250,      icon: "data/horrendous.png",  bgTop: "#78350f", bgBottom: "#d97706", floor: "#92400e" },
-  { key: "ultimate",    title: "Ultimate Demons",    minPos: 251, maxPos: 290,      icon: "data/ultimate.png",    bgTop: "#1e3a8a", bgBottom: "#2563eb", floor: "#1d4ed8" },
-  { key: "supreme",     title: "Supreme Demons",     minPos: 291, maxPos: 330,      icon: "data/supreme.png",     bgTop: "#064e3b", bgBottom: "#059669", floor: "#047857" },
-  { key: "radical",     title: "Radical Demons",     minPos: 331, maxPos: 380,      icon: "data/radical.png",     bgTop: "#134e4a", bgBottom: "#0d9488", floor: "#0f766e" },
-  { key: "extreme",     title: "Extreme Demons",     minPos: 381, maxPos: Infinity, icon: "data/extreme.png",     bgTop: "#7f1d1d", bgBottom: "#dc2626", floor: "#991b1b" }
+const DIFFICULTY_TIERS = [
+  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  bgTop: "#5c0918", bgBottom: "#b81430", floor: "#780b1e" },
+  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    bgTop: "#360c5e", bgBottom: "#7b1fa2", floor: "#4a1080" },
+  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      bgTop: "#1b2432", bgBottom: "#475569", floor: "#273347" },
+  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      bgTop: "#784b00", bgBottom: "#d99b00", floor: "#996000" },
+  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", bgTop: "#7f1010", bgBottom: "#d92626", floor: "#9e1818" },
+  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   bgTop: "#690c1d", bgBottom: "#be123c", floor: "#881337" },
+  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    bgTop: "#7c2d12", bgBottom: "#ea580c", floor: "#9a3412" },
+  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  bgTop: "#78350f", bgBottom: "#d97706", floor: "#92400e" },
+  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    bgTop: "#1e3a8a", bgBottom: "#2563eb", floor: "#1d4ed8" },
+  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     bgTop: "#064e3b", bgBottom: "#059669", floor: "#047857" },
+  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     bgTop: "#134e4a", bgBottom: "#0d9488", floor: "#0f766e" },
+  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     bgTop: "#7f1d1d", bgBottom: "#dc2626", floor: "#991b1b" },
+  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      bgTop: "#581c87", bgBottom: "#9333ea", floor: "#6b21a8" },
+  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        bgTop: "#7c2d12", bgBottom: "#f97316", floor: "#9a3412" },
+  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      bgTop: "#713f12", bgBottom: "#eab308", floor: "#854d0e" },
+  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        bgTop: "#14532d", bgBottom: "#22c55e", floor: "#166534" }
 ];
 
-function getListTierByPosition(position) {
-  const pos = Number(position) || 999999;
-  return LIST_DIFFICULTY_TIERS.find(t => pos >= t.minPos && pos <= t.maxPos)
-    || LIST_DIFFICULTY_TIERS[LIST_DIFFICULTY_TIERS.length - 1];
+function getTierByDifficulty(diff) {
+  const key = String(diff || "extreme").toLowerCase().replace(/\s*demon(s)?$/i, "").trim();
+  return DIFFICULTY_TIERS.find(t => t.key === key) || DIFFICULTY_TIERS[11];
 }
 
 function calculateListPoints(position) {
@@ -89,6 +92,7 @@ function normalizeLevelData(data, fallbackPos) {
   return {
     position,
     name: data.name || "Unknown Level",
+    difficulty: data.difficulty || "extreme",
     id: data.id !== undefined && data.id !== null ? String(data.id) : "N/A",
     orbs: data.orbs || defaultOrbs,
     coins: data.coins !== undefined ? data.coins : defaultCoins
@@ -99,7 +103,7 @@ function renderLevel(direction = null) {
   if (!MAIN_LEVELS.length) return;
 
   const level = MAIN_LEVELS[currentIndex];
-  const tier = getListTierByPosition(level.position);
+  const tier = getTierByDifficulty(level.difficulty);
   const points = calculateListPoints(level.position);
   const singularTier = tier.title.replace(/s$/, "");
 
