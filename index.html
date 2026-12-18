@@ -10,45 +10,52 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app" class="screen">
-    <header class="top-bar">
-      <span class="site-title">Geometry Dash Overcharge</span>
-    </header>
+  <div id="app" class="gd-screen">
+    <div class="gd-title">GEOMETRY DASH OVERCHARGE</div>
 
-    <main class="stage">
-      <button id="btn-prev" class="nav-btn" aria-label="Previous level">&#8592;</button>
+    <button id="btn-prev" class="gd-arrow left" aria-label="Previous level">
+      <svg viewBox="0 0 64 104" width="52" height="86">
+        <polygon points="56,8 8,52 56,96" fill="#ffffff" stroke="#000000" stroke-width="8" stroke-linejoin="round" />
+      </svg>
+    </button>
 
-      <div id="level-card" class="level-card" role="button" tabindex="0" title="Click to view Level ID">
-        <div class="card-top">
-          <span id="level-points" class="points-pill">5500.00 pts</span>
+    <button id="btn-next" class="gd-arrow right" aria-label="Next level">
+      <svg viewBox="0 0 64 104" width="52" height="86">
+        <polygon points="8,8 56,52 8,96" fill="#ffffff" stroke="#000000" stroke-width="8" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <main class="gd-stage">
+      <div id="level-card" class="gd-card" role="button" tabindex="0" title="Click to view Level Info">
+        <div class="gd-card-top">
+          <span id="level-points" class="gd-stroke points-num">2</span>
+          <span class="points-tag">PTS</span>
         </div>
 
-        <div class="card-center">
-          <img id="level-face" class="diff-face" src="data/impossible.png" alt="Demon difficulty" />
-          <h1 id="level-name" class="level-name">Loading...</h1>
+        <div class="gd-card-body">
+          <img id="level-face" class="gd-face" src="data/medium.png" alt="Demon Difficulty" />
+          <h1 id="level-name" class="gd-stroke level-name">LOADING...</h1>
         </div>
       </div>
 
-      <button id="btn-next" class="nav-btn" aria-label="Next level">&#8594;</button>
+      <div id="page-dots" class="gd-dots" role="tablist" aria-label="Level selector"></div>
     </main>
-
-    <div id="page-dots" class="page-dots" role="tablist" aria-label="Level selector"></div>
   </div>
 
-  <div id="id-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button id="btn-close-id-modal" class="close-btn" aria-label="Close">✕</button>
+  <div id="id-modal" class="gd-modal hidden" role="dialog" aria-modal="true">
+    <div class="gd-modal-box">
+      <button id="btn-close-id-modal" class="gd-modal-close" aria-label="Close">✕</button>
 
-      <div class="modal-field">
-        <span class="field-label">Difficulty</span>
-        <span id="id-modal-difficulty" class="field-value">Impossible Demon</span>
+      <div class="modal-group">
+        <span class="modal-lbl">DIFFICULTY</span>
+        <span id="id-modal-difficulty" class="gd-stroke modal-val">Medium Demon</span>
       </div>
 
-      <div class="modal-field">
-        <span class="field-label">Level ID</span>
-        <div class="id-row">
-          <span id="id-modal-value" class="id-value">N/A</span>
-          <button id="btn-copy-id" class="copy-btn">Copy</button>
+      <div class="modal-group">
+        <span class="modal-lbl">LEVEL ID</span>
+        <div class="id-copy-bar">
+          <span id="id-modal-value" class="gd-stroke id-val">88</span>
+          <button id="btn-copy-id" class="gd-copy-btn">COPY</button>
         </div>
       </div>
     </div>
