@@ -306,3 +306,13 @@ body, html {
   .gd-face { width: 62px; height: 62px; }
   .gd-card { padding: 18px 18px 30px; min-height: 195px; }
 }
+.points-tag {
+  background-color: #ffffff;
+  color: #16181d;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 2.5px solid #000000;
+  box-shadow: 0 2px 0 #000000;
+}
