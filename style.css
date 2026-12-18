@@ -1,3 +1,5 @@
+@import url('https://googleapis.com');
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -86,58 +88,6 @@ body, html {
   border-top: none;
   margin: 0 -4px;
   box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.25);
-}
-
-.gd-circle-btn {
-  position: absolute;
-  top: 20px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: 4px solid #000;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), inset 0 4px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.12s ease;
-  z-index: 10;
-}
-
-.gd-circle-btn:hover {
-  transform: scale(1.08);
-}
-
-.gd-circle-btn:active {
-  transform: scale(0.95);
-}
-
-.gd-circle-btn.top-left {
-  left: 22px;
-  background: linear-gradient(180deg, #9ef73b 0%, #53b512 100%);
-  border-radius: 14px;
-}
-
-.arrow-back {
-  width: 0;
-  height: 0;
-  border-top: 13px solid transparent;
-  border-bottom: 13px solid transparent;
-  border-right: 22px solid #ffffff;
-  filter: drop-shadow(0 2px 0 #000);
-  margin-right: 4px;
-}
-
-.gd-circle-btn.top-right {
-  right: 22px;
-  background: linear-gradient(180deg, #5ce1ff 0%, #1b88d9 100%);
-}
-
-.info-i {
-  font-size: 30px;
-  font-weight: 900;
-  color: #fff;
-  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
 }
 
 .gd-nav-arrow {
@@ -266,14 +216,6 @@ body, html {
   line-height: 1.08;
 }
 
-.tier-sublabel {
-  margin-top: 6px;
-  font-size: 15px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 2px 0 #000;
-}
-
 .gd-page-dots {
   display: flex;
   align-items: center;
@@ -391,20 +333,26 @@ body, html {
 }
 
 .gd-id-box {
-  width: min(380px, 90vw);
+  width: min(390px, 90vw);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 32px 24px 26px;
+  gap: 10px;
+  padding: 32px 24px 28px;
 }
 
 .id-modal-label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 2px;
   color: #fde047;
+  margin-top: 4px;
+}
+
+.modal-diff-text {
+  font-size: 22px;
+  margin-bottom: 6px;
 }
 
 .id-copy-row {
