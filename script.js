@@ -1,30 +1,25 @@
 const DIFFICULTY_TIERS = [
-  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png" },
-  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png" },
-  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png" },
-  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png" },
-  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png" },
-  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png" },
-  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png" },
-  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png" },
-  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png" },
-  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png" },
-  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png" },
-  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png" },
-  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png" },
-  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png" },
-  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png" },
-  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png" }
+  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  points: 1000 },
+  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    points: 750 },
+  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      points: 500 },
+  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      points: 350 },
+  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", points: 250 },
+  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   points: 175 },
+  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    points: 125 },
+  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  points: 90 },
+  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    points: 65 },
+  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     points: 45 },
+  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     points: 30 },
+  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     points: 20 },
+  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      points: 10 },
+  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        points: 5 },
+  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      points: 2 },
+  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        points: 1 }
 ];
 
 function getTierByDifficulty(diff) {
   const key = String(diff || "extreme").toLowerCase().replace(/\s*demon(s)?$/i, "").trim();
   return DIFFICULTY_TIERS.find(t => t.key === key) || DIFFICULTY_TIERS[11];
-}
-
-function calculateListPoints(position) {
-  const pos = Number(position) || 999;
-  return 5500 / Math.sqrt(pos);
 }
 
 let MAIN_LEVELS = [];
@@ -37,7 +32,7 @@ const nameEl = document.getElementById("level-name");
 const dotsEl = document.getElementById("page-dots");
 
 async function loadLevelsFromJson() {
-  nameEl.textContent = "Loading...";
+  nameEl.textContent = "LOADING...";
 
   try {
     const res = await fetch("data/list.json");
@@ -63,40 +58,43 @@ async function loadLevelsFromJson() {
     );
 
     const validEntries = rawEntries.filter(Boolean);
-    MAIN_LEVELS = validEntries.map((data, idx) => normalizeLevelData(data, idx + 1));
+    MAIN_LEVELS = validEntries.map((data) => normalizeLevelData(data));
 
     if (MAIN_LEVELS.length === 0) {
-      nameEl.textContent = "No levels found";
+      nameEl.textContent = "NO LEVELS";
       return;
     }
 
     buildDots();
     renderLevel();
   } catch (error) {
-    nameEl.textContent = "Load error";
+    nameEl.textContent = "LOAD ERROR";
   }
 }
 
-function normalizeLevelData(data, fallbackPos) {
-  const position = Number(data.position) || fallbackPos;
-
+function normalizeLevelData(data) {
+  const tier = getTierByDifficulty(data.difficulty);
   return {
-    position,
     name: data.name || "Unknown Level",
     difficulty: data.difficulty || "extreme",
+    points: data.points !== undefined ? Number(data.points) : tier.points,
     id: data.id !== undefined && data.id !== null ? String(data.id) : "N/A"
   };
 }
 
-function renderLevel() {
+function renderLevel(direction = null) {
   if (!MAIN_LEVELS.length) return;
 
   const level = MAIN_LEVELS[currentIndex];
   const tier = getTierByDifficulty(level.difficulty);
-  const points = calculateListPoints(level.position);
   const singularTier = tier.title.replace(/s$/, "");
 
-  pointsEl.textContent = `${points.toFixed(2)} pts`;
+  cardEl.classList.remove("slide-left", "slide-right");
+  void cardEl.offsetWidth;
+  if (direction === "left") cardEl.classList.add("slide-left");
+  if (direction === "right") cardEl.classList.add("slide-right");
+
+  pointsEl.textContent = level.points;
   faceEl.src = tier.icon;
   faceEl.alt = singularTier;
   nameEl.textContent = level.name;
@@ -117,8 +115,9 @@ function buildDots() {
     dot.setAttribute("aria-label", `Go to ${lvl.name}`);
     dot.addEventListener("click", () => {
       if (idx === currentIndex) return;
+      const dir = idx > currentIndex ? "left" : "right";
       currentIndex = idx;
-      renderLevel();
+      renderLevel(dir);
     });
     dotsEl.appendChild(dot);
   }
@@ -127,13 +126,13 @@ function buildDots() {
 function nextLevel() {
   if (!MAIN_LEVELS.length) return;
   currentIndex = (currentIndex + 1) % MAIN_LEVELS.length;
-  renderLevel();
+  renderLevel("left");
 }
 
 function prevLevel() {
   if (!MAIN_LEVELS.length) return;
   currentIndex = (currentIndex - 1 + MAIN_LEVELS.length) % MAIN_LEVELS.length;
-  renderLevel();
+  renderLevel("right");
 }
 
 function openIdModal() {
@@ -144,7 +143,7 @@ function openIdModal() {
 
   document.getElementById("id-modal-difficulty").textContent = singularTier;
   document.getElementById("id-modal-value").textContent = level.id;
-  document.getElementById("btn-copy-id").textContent = "Copy";
+  document.getElementById("btn-copy-id").textContent = "COPY";
   document.getElementById("id-modal").classList.remove("hidden");
 }
 
@@ -167,8 +166,8 @@ document.getElementById("btn-copy-id").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(idText);
     const btn = document.getElementById("btn-copy-id");
-    btn.textContent = "Copied";
-    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    btn.textContent = "COPIED";
+    setTimeout(() => { btn.textContent = "COPY"; }, 1500);
   } catch (err) {}
 });
 
