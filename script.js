@@ -1,20 +1,20 @@
 const DIFFICULTY_TIERS = [
-  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png",  bgTop: "#5c0918", bgBottom: "#b81430", floor: "#780b1e" },
-  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png",    bgTop: "#360c5e", bgBottom: "#7b1fa2", floor: "#4a1080" },
-  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png",      bgTop: "#1b2432", bgBottom: "#475569", floor: "#273347" },
-  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png",      bgTop: "#784b00", bgBottom: "#d99b00", floor: "#996000" },
-  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png", bgTop: "#7f1010", bgBottom: "#d92626", floor: "#9e1818" },
-  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png",   bgTop: "#690c1d", bgBottom: "#be123c", floor: "#881337" },
-  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png",    bgTop: "#7c2d12", bgBottom: "#ea580c", floor: "#9a3412" },
-  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png",  bgTop: "#78350f", bgBottom: "#d97706", floor: "#92400e" },
-  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png",    bgTop: "#1e3a8a", bgBottom: "#2563eb", floor: "#1d4ed8" },
-  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png",     bgTop: "#064e3b", bgBottom: "#059669", floor: "#047857" },
-  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png",     bgTop: "#134e4a", bgBottom: "#0d9488", floor: "#0f766e" },
-  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png",     bgTop: "#7f1d1d", bgBottom: "#dc2626", floor: "#991b1b" },
-  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png",      bgTop: "#581c87", bgBottom: "#9333ea", floor: "#6b21a8" },
-  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png",        bgTop: "#7c2d12", bgBottom: "#f97316", floor: "#9a3412" },
-  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png",      bgTop: "#713f12", bgBottom: "#eab308", floor: "#854d0e" },
-  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png",        bgTop: "#14532d", bgBottom: "#22c55e", floor: "#166534" }
+  { key: "impossible",  title: "Impossible Demons",  icon: "data/impossible.png" },
+  { key: "infinite",    title: "Infinite Demons",    icon: "data/infinite.png" },
+  { key: "silent",      title: "Silent Demons",      icon: "data/silent.png" },
+  { key: "divine",      title: "Divine Demons",      icon: "data/divine.png" },
+  { key: "apocalyptic", title: "Apocalyptic Demons", icon: "data/apocalyptic.png" },
+  { key: "slaughter",   title: "Slaughter Demons",   icon: "data/slaughter.png" },
+  { key: "inhumane",    title: "Inhumane Demons",    icon: "data/inhumane.png" },
+  { key: "horrendous",  title: "Horrendous Demons",  icon: "data/horrendous.png" },
+  { key: "ultimate",    title: "Ultimate Demons",    icon: "data/ultimate.png" },
+  { key: "supreme",     title: "Supreme Demons",     icon: "data/supreme.png" },
+  { key: "radical",     title: "Radical Demons",     icon: "data/radical.png" },
+  { key: "extreme",     title: "Extreme Demons",     icon: "data/extreme.png" },
+  { key: "insane",      title: "Insane Demons",      icon: "data/insane.png" },
+  { key: "hard",        title: "Hard Demons",        icon: "data/hard.png" },
+  { key: "medium",      title: "Medium Demons",      icon: "data/medium.png" },
+  { key: "easy",        title: "Easy Demons",        icon: "data/easy.png" }
 ];
 
 function getTierByDifficulty(diff) {
@@ -30,7 +30,6 @@ function calculateListPoints(position) {
 let MAIN_LEVELS = [];
 let currentIndex = 0;
 
-const appEl = document.getElementById("app");
 const cardEl = document.getElementById("level-card");
 const pointsEl = document.getElementById("level-points");
 const faceEl = document.getElementById("level-face");
@@ -38,7 +37,7 @@ const nameEl = document.getElementById("level-name");
 const dotsEl = document.getElementById("page-dots");
 
 async function loadLevelsFromJson() {
-  nameEl.textContent = "LOADING...";
+  nameEl.textContent = "Loading...";
 
   try {
     const res = await fetch("data/list.json");
@@ -67,14 +66,14 @@ async function loadLevelsFromJson() {
     MAIN_LEVELS = validEntries.map((data, idx) => normalizeLevelData(data, idx + 1));
 
     if (MAIN_LEVELS.length === 0) {
-      nameEl.textContent = "NO LEVELS";
+      nameEl.textContent = "No levels found";
       return;
     }
 
     buildDots();
     renderLevel();
   } catch (error) {
-    nameEl.textContent = "LOAD ERROR";
+    nameEl.textContent = "Load error";
   }
 }
 
@@ -89,7 +88,7 @@ function normalizeLevelData(data, fallbackPos) {
   };
 }
 
-function renderLevel(direction = null) {
+function renderLevel() {
   if (!MAIN_LEVELS.length) return;
 
   const level = MAIN_LEVELS[currentIndex];
@@ -97,16 +96,7 @@ function renderLevel(direction = null) {
   const points = calculateListPoints(level.position);
   const singularTier = tier.title.replace(/s$/, "");
 
-  appEl.style.setProperty("--bg-top", tier.bgTop);
-  appEl.style.setProperty("--bg-bottom", tier.bgBottom);
-  appEl.style.setProperty("--floor-color", tier.floor);
-
-  cardEl.classList.remove("slide-left", "slide-right");
-  void cardEl.offsetWidth;
-  if (direction === "left") cardEl.classList.add("slide-left");
-  if (direction === "right") cardEl.classList.add("slide-right");
-
-  pointsEl.textContent = points.toFixed(2);
+  pointsEl.textContent = `${points.toFixed(2)} pts`;
   faceEl.src = tier.icon;
   faceEl.alt = singularTier;
   nameEl.textContent = level.name;
@@ -127,9 +117,8 @@ function buildDots() {
     dot.setAttribute("aria-label", `Go to ${lvl.name}`);
     dot.addEventListener("click", () => {
       if (idx === currentIndex) return;
-      const dir = idx > currentIndex ? "left" : "right";
       currentIndex = idx;
-      renderLevel(dir);
+      renderLevel();
     });
     dotsEl.appendChild(dot);
   }
@@ -138,13 +127,13 @@ function buildDots() {
 function nextLevel() {
   if (!MAIN_LEVELS.length) return;
   currentIndex = (currentIndex + 1) % MAIN_LEVELS.length;
-  renderLevel("left");
+  renderLevel();
 }
 
 function prevLevel() {
   if (!MAIN_LEVELS.length) return;
   currentIndex = (currentIndex - 1 + MAIN_LEVELS.length) % MAIN_LEVELS.length;
-  renderLevel("right");
+  renderLevel();
 }
 
 function openIdModal() {
@@ -155,7 +144,7 @@ function openIdModal() {
 
   document.getElementById("id-modal-difficulty").textContent = singularTier;
   document.getElementById("id-modal-value").textContent = level.id;
-  document.getElementById("btn-copy-id").textContent = "COPY";
+  document.getElementById("btn-copy-id").textContent = "Copy";
   document.getElementById("id-modal").classList.remove("hidden");
 }
 
@@ -178,8 +167,8 @@ document.getElementById("btn-copy-id").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(idText);
     const btn = document.getElementById("btn-copy-id");
-    btn.textContent = "COPIED!";
-    setTimeout(() => { btn.textContent = "COPY"; }, 1500);
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
   } catch (err) {}
 });
 
